@@ -46,7 +46,7 @@
                 <div style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
                     @foreach($scansByEvent as $event)
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
-                            <a href="{{ route('admin.events.show', urlencode($event->event_name)) }}" style="color: var(--primary); font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                            <a href="{{ route('admin.events.show', $event->event_name) }}" style="color: var(--primary); font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
                                 <span>{{ $event->event_name }}</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
                             </a>
