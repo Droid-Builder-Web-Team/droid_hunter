@@ -43,6 +43,9 @@ Route::post('/login/quick', [App\Http\Controllers\Auth\LoginController::class, '
 
 Route::get('/privacy', [App\Http\Controllers\LegalController::class, 'privacy'])->name('privacy');
 Route::get('/gdpr', [App\Http\Controllers\LegalController::class, 'gdpr'])->name('gdpr');
+Route::get('/help', function () {
+    return view('help');
+})->name('help');
 
 Route::get('/auth/redirect/{provider}', [App\Http\Controllers\Auth\SocialController::class, 'redirect'])->name('social.redirect');
 Route::get('/auth/callback/{provider}', [App\Http\Controllers\Auth\SocialController::class, 'callback'])->name('social.callback');

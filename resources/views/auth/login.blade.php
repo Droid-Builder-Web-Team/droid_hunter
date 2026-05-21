@@ -64,6 +64,10 @@
                     </form>
                 </details>
             </div>
+            
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="{{ route('help') }}" style="color: var(--primary); text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">[ Read Training Manual / Help ]</a>
+            </div>
         </div>
     </div>
 </body>

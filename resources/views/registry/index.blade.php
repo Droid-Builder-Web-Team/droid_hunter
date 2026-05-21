@@ -15,6 +15,7 @@
                     @endif
                     <a href="{{ route('registry.awards') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem; background: rgba(255, 170, 0, 0.1); border-color: var(--secondary); color: var(--secondary);">AWARDS</a>
                     <a href="{{ route('registry.history') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem; background: rgba(0, 255, 255, 0.1);">HISTORY</a>
+                    <a href="{{ route('help') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem; border-color: #00d4ff; color: #00d4ff; background: rgba(0, 212, 255, 0.1);">HELP</a>
                     <a href="{{ route('profile.show') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem;">PROFILE</a>
                     <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                         @csrf
@@ -27,6 +28,7 @@
                 </div>
                 <div class="top-bar-buttons" style="display: flex; gap: 1rem;">
                     <a href="{{ route('registry.history') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem; background: rgba(0, 255, 255, 0.1);">HISTORY</a>
+                    <a href="{{ route('help') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem; border-color: #00d4ff; color: #00d4ff; background: rgba(0, 212, 255, 0.1);">HELP</a>
                     <a href="{{ route('login') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem;">LOGIN</a>
                 </div>
             @endauth
