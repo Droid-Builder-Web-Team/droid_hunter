@@ -459,6 +459,27 @@ class RegistryController extends Controller
                 'icon' => '🛰️'
             ],
             [
+                'id' => 'collector',
+                'title' => 'Master Collector',
+                'description' => 'Registered 10 unique droids in your registry.',
+                'unlocked' => $uniqueDroids >= 10,
+                'icon' => '📦'
+            ],
+            [
+                'id' => 'grand_collector',
+                'title' => 'Grand Archivist',
+                'description' => 'Registered 25 unique droids in your registry.',
+                'unlocked' => $uniqueDroids >= 25,
+                'icon' => '🏛️'
+            ],
+            [
+                'id' => 'obsessive',
+                'title' => 'Stalker Status',
+                'description' => 'Scanned the exact same droid 5 times.',
+                'unlocked' => $scans->groupBy('droid_id')->contains(fn($group) => $group->count() >= 5),
+                'icon' => '👀'
+            ],
+            [
                 'id' => 'veteran',
                 'title' => 'Event Veteran',
                 'description' => 'Spotted droids on 3 different days.',
@@ -466,11 +487,11 @@ class RegistryController extends Controller
                 'icon' => '🎖️'
             ],
             [
-                'id' => 'collector',
-                'title' => 'Master Collector',
-                'description' => 'Registered 10 unique droids in your registry.',
-                'unlocked' => $uniqueDroids >= 10,
-                'icon' => '📦'
+                'id' => 'event_hopper',
+                'title' => 'Event Hopper',
+                'description' => 'Attended and scanned droids at 3 different events.',
+                'unlocked' => $scans->whereNotNull('event_name')->unique('event_name')->count() >= 3,
+                'icon' => '🎪'
             ],
             [
                 'id' => 'early_bird',
@@ -485,6 +506,20 @@ class RegistryController extends Controller
                 'description' => 'Scanned a droid after 8:00 PM.',
                 'unlocked' => $scans->contains(fn($s) => $s->created_at->hour >= 20),
                 'icon' => '🌙'
+            ],
+            [
+                'id' => 'weekender',
+                'title' => 'Weekend Warrior',
+                'description' => 'Spotted a droid on a Saturday or Sunday.',
+                'unlocked' => $scans->contains(fn($s) => $s->created_at->isWeekend()),
+                'icon' => '🎉'
+            ],
+            [
+                'id' => 'dedication',
+                'title' => 'Data Hoarder',
+                'description' => 'Reached a massive 50 total scans.',
+                'unlocked' => $totalScans >= 50,
+                'icon' => '💾'
             ]
         ];
 
