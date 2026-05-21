@@ -27,7 +27,7 @@
                 </div>
                 <div class="top-bar-buttons" style="display: flex; gap: 1rem;">
                     <a href="{{ route('registry.history') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem; background: rgba(0, 255, 255, 0.1);">HISTORY</a>
-                    <a href="{{ route('login') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem;">ESTABLISH_LINK</a>
+                    <a href="{{ route('login') }}" class="btn-galactic text-decoration-none" style="font-size: 0.8rem;">LOGIN</a>
                 </div>
             @endauth
         </div>
