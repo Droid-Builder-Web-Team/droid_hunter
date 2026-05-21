@@ -32,6 +32,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/stats', [App\Http\Controllers\AdminController::class, 'index'])->name('stats');
         Route::get('/users', [App\Http\Controllers\AdminController::class, 'users'])->name('users');
         Route::post('/users/{id}/toggle-admin', [App\Http\Controllers\AdminController::class, 'toggleAdmin'])->name('users.toggle-admin');
+        Route::get('/events/{event}', [App\Http\Controllers\AdminController::class, 'eventReport'])->name('events.show');
     });
 });
 

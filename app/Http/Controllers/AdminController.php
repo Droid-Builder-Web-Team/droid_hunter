@@ -98,4 +98,59 @@ class AdminController extends Controller
 
         return redirect()->back()->with('success', "Admin status for {$user->name} updated successfully.");
     }
+
+    public function eventReport($eventName)
+    {
+        $scans = DroidScan::where('event_name', $eventName)->get();
+        if ($scans->isEmpty()) {
+            return redirect()->route('admin.stats')->with('error', 'Event not found or no scans recorded yet.');
+        }
+
+        $totalScans = $scans->count();
+        $uniqueDroids = $scans->unique('droid_id')->count();
+        
+        $uniquePlayers = $scans->unique(function($scan) {
+            return $scan->user_id ?: $scan->visitor_id;
+        })->count();
+
+        // Scans per hour
+        $scansPerHour = $scans->groupBy(function($scan) {
+            return $scan->created_at->format('Y-m-d H:00');
+        })->map->count()->sortKeys();
+
+        // Most scanned droids
+        $mostScannedIds = $scans->groupBy('droid_id')->map->count()->sortDesc()->take(10);
+        
+        // Fetch master list to map droid IDs to names
+        $coreUrl = rtrim(config('services.core_portal.url', 'http://localhost:8001'), '/');
+        $allDroids = Cache::remember('all_droids_list', 3600, function() use ($coreUrl) {
+            try {
+                $response = Http::timeout(10)->get($coreUrl . '/api/v1/droids');
+                return $response->successful() ? ($response->json() ?? []) : [];
+            } catch (\Exception $e) {
+                return [];
+            }
+        });
+
+        $droidsMap = collect($allDroids)->keyBy('id');
+        
+        $mostScannedDroids = [];
+        foreach ($mostScannedIds as $id => $count) {
+            $droidData = $droidsMap->get($id);
+            $name = $droidData ? ($droidData['name'] ?? 'Unknown Droid') : "Droid #{$id}";
+            $mostScannedDroids[] = [
+                'name' => $name,
+                'total' => $count
+            ];
+        }
+
+        return view('admin.event', compact(
+            'eventName',
+            'totalScans',
+            'uniqueDroids',
+            'uniquePlayers',
+            'scansPerHour',
+            'mostScannedDroids'
+        ));
+    }
 }
