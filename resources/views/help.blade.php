@@ -48,9 +48,56 @@
             </p>
         </div>
 
+        <!-- Registry Badges Section -->
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
+            <h2 style="color: var(--secondary); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">3. The Droid Registry & Badges</h2>
+            <p style="line-height: 1.6; color: var(--text-primary);">
+                The <strong>Registry</strong> is your master list of every known droid in the sector. As you scan droids, you will see colored badges appear on their registry cards:
+            </p>
+            <ul style="line-height: 1.8; color: var(--text-primary); margin-bottom: 1rem;">
+                <li><strong style="color: #cd7f32;">Bronze Badge:</strong> You have successfully scanned this droid at least once.</li>
+                <li><strong style="color: #c0c0c0;">Silver Badge:</strong> You have scanned this droid multiple times across different events or days.</li>
+                <li><strong style="color: #ffd700;">Gold Badge:</strong> You are an elite tracker who has interacted with this droid extensively!</li>
+            </ul>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <img src="{{ asset('images/guide/registry_badges.png') }}" alt="Registry Badges Example" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--panel-border);">
+            </div>
+        </div>
+
+        <!-- Droid Profile Section -->
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
+            <h2 style="color: var(--primary); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">4. Droid Profile Pages (The Datapad)</h2>
+            <p style="line-height: 1.6; color: var(--text-primary);">
+                Clicking on a droid in the Registry opens its detailed <strong>Profile Page</strong>. Here you can find technical specifications and background data:
+            </p>
+            <ul style="line-height: 1.8; color: var(--text-primary); margin-bottom: 1rem;">
+                <li><strong>Builder Info:</strong> Learn about the Master Builder who constructed the droid.</li>
+                <li><strong>Stats & Sensors:</strong> View simulated technical data like battery levels, sensor status, and component health.</li>
+                <li><strong>Build Logs:</strong> Read the backstory, technical notes, or fun facts provided by the builder.</li>
+            </ul>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <img src="{{ asset('images/guide/droid_parts.png') }}" alt="Droid Profile Example" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--panel-border);">
+            </div>
+        </div>
+
+        <!-- Awards & History Section -->
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
+            <h2 style="color: var(--success); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">5. Awards & Scan History</h2>
+            <p style="line-height: 1.6; color: var(--text-primary);">
+                Your profile tracks your progress as a Hunter through the <strong>Awards</strong> and <strong>History</strong> systems.
+            </p>
+            <ul style="line-height: 1.8; color: var(--text-primary); margin-bottom: 1rem;">
+                <li><strong>Awards:</strong> Special achievements you unlock for reaching milestones (e.g., scanning 5 astromechs, participating in an event, finding rare droids).</li>
+                <li><strong>Recent History:</strong> A chronological timeline of every successful scan you've performed, showing exactly when and what you found.</li>
+            </ul>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <img src="{{ asset('images/guide/awards_history.png') }}" alt="Awards & History Example" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--panel-border);">
+            </div>
+        </div>
+
         <!-- Privacy Section -->
         <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
-            <h2 style="color: var(--success); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">3. Hunter Privacy (What We Store)</h2>
+            <h2 style="color: var(--success); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">6. Hunter Privacy (What We Store)</h2>
             <p style="line-height: 1.6; color: var(--text-primary);">
                 We believe in keeping your missions strictly confidential. <strong>We do not track your location, and we do not use your data for marketing.</strong>
             </p>
@@ -63,7 +110,7 @@
         </div>
 
         <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
-            <h2 style="color: var(--danger); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">4. Wiping Your Data (Self-Destruct)</h2>
+            <h2 style="color: var(--danger); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">7. Wiping Your Data (Self-Destruct)</h2>
             <p style="line-height: 1.6; color: var(--text-primary);">
                 If you want to erase all record of your hunts, it is very easy.
             </p>
