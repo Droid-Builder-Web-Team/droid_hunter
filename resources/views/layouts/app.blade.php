@@ -25,23 +25,23 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg-color)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             </div>
             <div style="flex: 1;">
-                <h4 style="margin: 0; color: var(--primary); font-size: 1rem; text-transform: uppercase;">Install Droid Hunter</h4>
-                <p style="margin: 0; font-size: 0.8rem; color: var(--text-secondary);">Add to home screen for the full experience</p>
+                <h4 style="margin: 0; color: var(--primary); font-size: 1rem; text-transform: uppercase;">{{ __('Install Droid Hunter') }}</h4>
+                <p style="margin: 0; font-size: 0.8rem; color: var(--text-secondary);">{{ __('Add to home screen for the full experience') }}</p>
             </div>
-            <button onclick="window.dispatchEvent(new CustomEvent('pwa-install-triggered'))" class="btn-galactic" style="font-size: 0.7rem; padding: 0.4rem 0.8rem;">Install</button>
+            <button onclick="window.dispatchEvent(new CustomEvent('pwa-install-triggered'))" class="btn-galactic" style="font-size: 0.7rem; padding: 0.4rem 0.8rem;">{{ __('Install') }}</button>
             <button onclick="dismissPwaBanner()" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem;">&times;</button>
         </div>
     </div>
 
     <footer style="text-align: center; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 4rem;">
         <div id="pwa-install-button-container" style="display: none; margin-bottom: 2rem;">
-            <button onclick="window.dispatchEvent(new CustomEvent('pwa-install-triggered'))" class="btn-galactic" style="font-size: 0.8rem;">INSTALL_DATALINK_APP</button>
-            <p style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">Install the Droid Hunter web app directly to your device</p>
+            <button onclick="window.dispatchEvent(new CustomEvent('pwa-install-triggered'))" class="btn-galactic" style="font-size: 0.8rem;">{{ __('INSTALL_DATALINK_APP') }}</button>
+            <p style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">{{ __('Install the Droid Hunter web app directly to your device') }}</p>
         </div>
         
         <a href="https://droidbuilders.uk/charity" target="_blank" rel="noopener noreferrer" style="color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.3s ease; opacity: 0.7;" onmouseover="this.style.opacity='1'; this.style.color='var(--primary)'" onmouseout="this.style.opacity='0.7'; this.style.color='var(--text-secondary)'">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            SUPPORT OUR CHARITY
+            {{ __('SUPPORT OUR CHARITY') }}
         </a>
     </footer>
 
