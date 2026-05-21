@@ -17,7 +17,7 @@
     <div style="display: flex; flex-direction: column; gap: 2.5rem; max-width: 700px; margin: 0 auto;">
         
         <!-- NFC Section -->
-        <div class="droid-card" style="text-align: left; padding: 2rem;">
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
             <h2 style="color: var(--primary); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">1. What is NFC? (The Data Link)</h2>
             <p style="line-height: 1.6; color: var(--text-primary);">
                 <strong>NFC</strong> stands for <strong>N</strong>ear <strong>F</strong>ield <strong>C</strong>ommunication. It's like a secret, invisible handshake between your phone and a droid! 
@@ -27,7 +27,7 @@
             </p>
         </div>
 
-        <div class="droid-card" style="text-align: left; padding: 2rem;">
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
             <h2 style="color: var(--secondary); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">2. How to Enable Your Scanner</h2>
             <p style="line-height: 1.6; color: var(--text-secondary); font-style: italic;">Sometimes phones have their scanners turned off to save power. Here is how to turn them on:</p>
             
@@ -49,7 +49,7 @@
         </div>
 
         <!-- Privacy Section -->
-        <div class="droid-card" style="text-align: left; padding: 2rem;">
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
             <h2 style="color: var(--success); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">3. Hunter Privacy (What We Store)</h2>
             <p style="line-height: 1.6; color: var(--text-primary);">
                 We believe in keeping your missions strictly confidential. <strong>We do not track your location, and we do not use your data for marketing.</strong>
@@ -62,7 +62,7 @@
             </p>
         </div>
 
-        <div class="droid-card" style="text-align: left; padding: 2rem;">
+        <div class="droid-card" style="text-align: left; padding: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);">
             <h2 style="color: var(--danger); margin-top: 0; text-transform: uppercase; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem;">4. Wiping Your Data (Self-Destruct)</h2>
             <p style="line-height: 1.6; color: var(--text-primary);">
                 If you want to erase all record of your hunts, it is very easy.
