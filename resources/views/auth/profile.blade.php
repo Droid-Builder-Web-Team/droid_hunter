@@ -10,7 +10,7 @@
     <div class="container">
         <header class="header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
             <a href="{{ route('registry.index') }}" style="color: var(--primary); text-decoration: none;">&larr; Back to Registry</a>
-            <h1 style="margin: 0; font-size: 1.5rem;">Security Vault</h1>
+            <h1 style="margin: 0; font-size: 1.5rem;">{{ __('Security Vault') }}</h1>
         </header>
 
         <div class="grid" style="display: flex; flex-direction: column; gap: 2rem; max-width: 600px; margin: 0 auto;">
@@ -89,9 +89,41 @@
                 @endif
             </div>
 
+            <!-- Language Preferences -->
+            <div class="droid-card" style="padding: 2rem;">
+                <h3 style="margin-top: 0; color: var(--primary);">{{ __('Language Preferences') }}</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    {{ __('Select your preferred language for the interface.') }}
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    @php
+                        $currentLocale = session('locale', config('app.locale'));
+                        $locales = [
+                            'en' => 'English',
+                            'es' => 'Español',
+                            'fr' => 'Français',
+                            'de' => 'Deutsch',
+                            'it' => 'Italiano',
+                            'pt' => 'Português',
+                            'nl' => 'Nederlands',
+                            'ru' => 'Русский',
+                            'ja' => '日本語',
+                            'zh' => '中文'
+                        ];
+                    @endphp
+                    @foreach($locales as $code => $name)
+                        <a href="{{ route('locale.switch', $code) }}" 
+                           style="padding: 0.5rem 1rem; border-radius: 0.3rem; text-decoration: none; font-size: 0.9rem;
+                                  {{ $currentLocale === $code ? 'background: var(--primary); color: var(--bg-color); font-weight: bold;' : 'background: rgba(255,255,255,0.1); color: var(--text-primary); border: 1px solid var(--accent);' }}">
+                            {{ $name }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+
             <!-- Password Update -->
             <div class="droid-card" style="padding: 2rem;">
-                <h3 style="margin-top: 0; color: var(--primary);">Update Password</h3>
+                <h3 style="margin-top: 0; color: var(--primary);">{{ __('Update Password') }}</h3>
                     <form method="POST" action="{{ route('user-password.update') }}">
                         @csrf
                         @method('PUT')
@@ -115,7 +147,7 @@
 
                 <!-- Danger Zone -->
                 <div class="droid-card" style="padding: 2rem; border: 1px solid #ef4444; background: rgba(239, 68, 68, 0.05);">
-                    <h3 style="margin-top: 0; color: #ef4444;">Danger Zone</h3>
+                    <h3 style="margin-top: 0; color: #ef4444;">{{ __('Danger Zone') }}</h3>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
                         Permanently delete your account and all your collected droids. This cannot be undone.
                     </p>
