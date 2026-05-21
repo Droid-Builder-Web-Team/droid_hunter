@@ -37,7 +37,7 @@
             </div>
 
             <div style="width: 100%;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 2rem; background: var(--panel-border); border: 1px solid var(--panel-border);">
+                <div class="droid-stats-split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 2rem; background: var(--panel-border); border: 1px solid var(--panel-border);">
                     <div style="background: var(--panel-bg); padding: 1.5rem; text-align: center;">
                         <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Personal Spots</div>
                         <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">{{ $encounters }}x</div>
@@ -53,7 +53,7 @@
                     </div>
                 </div>
 
-                <div style="margin-bottom: 2.5rem; display: flex; gap: 1rem;">
+                <div class="droid-action-buttons" style="margin-bottom: 2.5rem; display: flex; gap: 1rem;">
                     <button onclick="shareDroid()" class="btn-galactic" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem; border: 1px solid var(--primary); color: var(--primary);">
                         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
                         SHARE_INTEL
@@ -70,7 +70,7 @@
                     </button>
                 </div>
 
-                <div class="specs-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; margin-bottom: 2.5rem; text-align: center;">
+                <div class="specs-grid droid-specs-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; margin-bottom: 2.5rem; text-align: center;">
                     <div style="background: var(--bg-color); padding: 1.5rem;">
                         <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Mass</div>
                         <div style="font-weight: 700; font-size: 1.2rem; color: var(--primary);">{{ $droid['specs']['weight'] ?? '?' }} KG</div>
@@ -90,16 +90,16 @@
                     <p style="line-height: 1.8; font-size: 1.1rem; color: var(--text-primary);">{{ $droid['back_story'] ?: 'DATABASE_ERROR: Information restricted or unavailable in this sector.' }}</p>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1rem;">
+                <div class="droid-origin-notes" style="display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1rem;">
                     <div>
                         <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Planet_Origin</div>
                         <div style="font-weight: 700; font-size: 1.1rem; color: var(--secondary);">{{ $droid['location']['county'] }}, {{ $droid['location']['country'] }}</div>
                         <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.2rem;">Registry: {{ $droid['club']['name'] }}</div>
                     </div>
                     
-                    <details style="cursor: pointer; width: 50%;">
+                    <details class="droid-notes-details" style="cursor: pointer; width: 50%;">
                         <summary style="font-size: 0.9rem; color: var(--text-secondary); list-style: none; text-align: right; text-transform: uppercase; letter-spacing: 1px;">[ DECRYPT_BUILDER_NOTES ]</summary>
-                        <div style="margin-top: 1rem; font-size: 1rem; color: var(--text-secondary); background: var(--bg-color); padding: 1.5rem; border: 1px solid var(--panel-border); border-radius: 2px;">
+                        <div style="margin-top: 1rem; font-size: 1rem; color: var(--text-secondary); background: var(--bg-color); padding: 1.5rem; border: 1px solid var(--panel-border); border-radius: 2px; text-align: left;">
                             {!! nl2br(e($droid['description'])) !!}
                         </div>
                     </details>

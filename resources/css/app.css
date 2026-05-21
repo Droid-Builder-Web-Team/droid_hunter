@@ -367,8 +367,35 @@ body::before {
         justify-content: center;
     }
     
+    
     .intel-ticker-content {
         white-space: normal !important;
         word-break: break-word;
+    }
+    
+    .droid-stats-split {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .droid-specs-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .droid-action-buttons {
+        flex-direction: column !important;
+    }
+    
+    .droid-origin-notes {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 2rem;
+    }
+    
+    .droid-notes-details {
+        width: 100% !important;
+    }
+    
+    .droid-notes-details summary {
+        text-align: left !important;
     }
 }
