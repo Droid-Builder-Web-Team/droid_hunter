@@ -59,6 +59,9 @@
                 <li><strong style="color: #c0c0c0;">Silver Badge:</strong> You have scanned this droid multiple times across different events or days.</li>
                 <li><strong style="color: #ffd700;">Gold Badge:</strong> You are an elite tracker who has interacted with this droid extensively!</li>
             </ul>
+            <p style="line-height: 1.6; color: var(--text-primary); margin-bottom: 1rem;">
+                <strong>Local Intel:</strong> Keep an eye on the ticker box at the top of the Registry. It provides real-time tracking data on the last known location of a droid spotted by the community!
+            </p>
             <div style="text-align: center; margin-top: 1.5rem;">
                 <img src="{{ asset('images/guide/registry_badges.png') }}" alt="Registry Badges Example" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--panel-border);">
             </div>
@@ -74,6 +77,8 @@
                 <li><strong>Builder Info:</strong> Learn about the Master Builder who constructed the droid.</li>
                 <li><strong>Stats & Sensors:</strong> View simulated technical data like battery levels, sensor status, and component health.</li>
                 <li><strong>Build Logs:</strong> Read the backstory, technical notes, or fun facts provided by the builder.</li>
+                <li><strong>Community Intel:</strong> See exactly when and where this droid was last spotted, and how many other hunters have successfully scanned it.</li>
+                <li><strong>Commend & Share:</strong> Use the "Commend Builder" button to send a digital high-five to the droid's creator, and hit the "Share Data Card" button to generate a sleek social media graphic of your scan achievement!</li>
             </ul>
             <div style="text-align: center; margin-top: 1.5rem;">
                 <img src="{{ asset('images/guide/droid_parts.png') }}" alt="Droid Profile Example" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--panel-border);">
