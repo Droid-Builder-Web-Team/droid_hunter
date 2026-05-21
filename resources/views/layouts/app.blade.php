@@ -7,7 +7,7 @@
     
     <!-- PWA Manifest & Meta -->
     <meta name="theme-color" content="#05070a">
-    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="manifest" href="{{ asset('build/manifest.webmanifest') }}">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
