@@ -27,7 +27,7 @@ class SocialController extends Controller
             'password' => bcrypt(Str::random(16)), // Dummy password for new social users
         ]);
 
-        Auth::login($user);
+        Auth::login($user, true);
 
         // Claim any guest scans from this device
         $visitorId = request()->cookie('visitor_id');

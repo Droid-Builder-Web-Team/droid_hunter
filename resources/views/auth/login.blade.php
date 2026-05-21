@@ -33,6 +33,8 @@
                            style="width: 100%; padding: 0.8rem; border-radius: 0.5rem; border: 1px solid var(--accent); background: var(--bg-color); color: white; font-size: 1rem;">
                 </div>
 
+                <input type="hidden" name="remember" value="true">
+
                 <button type="submit" style="width: 100%; padding: 1rem; border-radius: 0.5rem; border: none; background: var(--primary); color: var(--bg-color); font-weight: 800; cursor: pointer; font-size: 1rem; margin-bottom: 1rem;">
                     SIGN IN
                 </button>
