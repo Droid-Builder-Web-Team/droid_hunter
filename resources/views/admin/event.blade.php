@@ -41,25 +41,74 @@
             <h2 style="color: var(--primary); text-transform: uppercase; font-size: 1.2rem; border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem; margin-top: 0;">Activity Timeline (Scans per Hour)</h2>
             
             @if($scansPerHour->count() > 0)
-                @php
-                    $maxScans = $scansPerHour->max();
-                @endphp
-                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
-                    @foreach($scansPerHour as $hour => $count)
-                        @php
-                            $percentage = $maxScans > 0 ? ($count / $maxScans) * 100 : 0;
-                            // Format hour string nicely (e.g., 2026-05-02 10:00 -> 10:00 AM)
-                            $formattedHour = \Carbon\Carbon::parse($hour)->format('M j, g:i A');
-                        @endphp
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <span style="color: var(--text-secondary); font-size: 0.8rem; width: 100px; text-align: right; white-space: nowrap;">{{ $formattedHour }}</span>
-                            <div style="flex: 1; background: rgba(255,255,255,0.05); height: 12px; border-radius: 2px; overflow: hidden; position: relative;">
-                                <div style="width: {{ $percentage }}%; height: 100%; background: var(--primary); box-shadow: 0 0 10px var(--primary-glow);"></div>
-                            </div>
-                            <span style="color: var(--text-primary); font-weight: 700; width: 30px; font-size: 0.9rem;">{{ $count }}</span>
-                        </div>
-                    @endforeach
+                <div style="margin-top: 1.5rem; height: 300px; position: relative;">
+                    <canvas id="timelineChart"></canvas>
                 </div>
+                
+                @php
+                    $labels = [];
+                    $data = [];
+                    foreach($scansPerHour as $hour => $count) {
+                        $labels[] = \Carbon\Carbon::parse($hour)->format('M j, g A');
+                        $data[] = $count;
+                    }
+                @endphp
+                
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const ctx = document.getElementById('timelineChart').getContext('2d');
+                        
+                        const primaryColor = '#00ffaa';
+                        const gridColor = 'rgba(255,255,255,0.05)';
+                        const textColor = 'rgba(255,255,255,0.5)';
+                        
+                        new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: {!! json_encode($labels) !!},
+                                datasets: [{
+                                    label: 'Scans',
+                                    data: {!! json_encode($data) !!},
+                                    borderColor: primaryColor,
+                                    backgroundColor: 'rgba(0, 255, 170, 0.1)',
+                                    borderWidth: 2,
+                                    pointBackgroundColor: primaryColor,
+                                    pointBorderColor: '#000',
+                                    pointBorderWidth: 1,
+                                    pointRadius: 4,
+                                    pointHoverRadius: 6,
+                                    fill: true,
+                                    tension: 0.3
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(0,0,0,0.8)',
+                                        titleColor: primaryColor,
+                                        borderColor: primaryColor,
+                                        borderWidth: 1
+                                    }
+                                },
+                                scales: {
+                                    x: {
+                                        grid: { color: gridColor, drawBorder: false },
+                                        ticks: { color: textColor, maxTicksLimit: 8 }
+                                    },
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: { color: gridColor, drawBorder: false },
+                                        ticks: { color: textColor, precision: 0 }
+                                    }
+                                }
+                            }
+                        });
+                    });
+                </script>
             @else
                 <p style="color: var(--text-secondary); font-style: italic; font-size: 0.9rem;">No timeline data available.</p>
             @endif
