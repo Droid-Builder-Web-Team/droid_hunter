@@ -7,7 +7,10 @@
     
     <!-- PWA Manifest & Meta -->
     <meta name="theme-color" content="#05070a">
-    <link rel="manifest" href="{{ asset('build/manifest.webmanifest') }}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="{{ asset('build/manifest.webmanifest') }}?v=2">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
