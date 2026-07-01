@@ -47,6 +47,18 @@ Route::get('/help', function () {
     return view('help');
 })->name('help');
 
+Route::prefix('docs')->name('docs.')->group(function () {
+    Route::get('/', function () {
+        return view('docs.index');
+    })->name('index');
+    Route::get('/hunters', function () {
+        return view('docs.hunters');
+    })->name('hunters');
+    Route::get('/builders', function () {
+        return view('docs.builders');
+    })->name('builders');
+});
+
 Route::get('/lang/{locale}', [App\Http\Controllers\LocaleController::class, 'switch'])->name('locale.switch');
 
 Route::get('/auth/redirect/{provider}', [App\Http\Controllers\Auth\SocialController::class, 'redirect'])->name('social.redirect');
